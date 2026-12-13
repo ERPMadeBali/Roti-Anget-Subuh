@@ -1,4 +1,4 @@
-import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+         import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
          import {getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence, inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
          import {getFirestore, collection, doc, setDoc, addDoc, getDocs, getDoc, updateDoc, runTransaction, query, where, orderBy, limit, serverTimestamp, deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -1371,7 +1371,7 @@ import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12
                );
             });
             return result.sort((a, b) => {
-               const toKey = d => { const m = String(d).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : String(d); };
+               const toKey = d => {const m = String(d).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : String(d);};
                return toKey(a[0]).localeCompare(toKey(b[0])) || String(a[1]).localeCompare(String(b[1]), 'id');
             });
          }
@@ -1432,7 +1432,7 @@ import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12
             salesRecords.filter(r => accountingValueInPeriod(r.salesDate, period)).forEach(r => {
                addItems(r.items, 'marketing', r.discount, r.method || r.paymentMethod || 'CASH');
             });
-            const rows = [...totals.values()].sort((a,b) => a.code.localeCompare(b.code, 'id'));
+            const rows = [...totals.values()].sort((a, b) => a.code.localeCompare(b.code, 'id'));
             const totalValue = rows.reduce((n, r) => n + r.value, 0);
             const totalQty = rows.reduce((n, r) => n + r.qty, 0);
             return {rows, totalQty, totalValue, qrisGross, cashGross, totalDiscount, netSales: totalValue - totalDiscount};
@@ -1442,7 +1442,7 @@ import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12
             const rows = data.rows.map(r => `<tr><td>${escapeHtml(r.code)}</td><td>${escapeHtml(r.name)}</td><td>${fmt(r.price)}</td><td class="num">${new Intl.NumberFormat('id-ID').format(r.qty)}</td><td class="num">${fmt(r.value)}</td></tr>`).join('');
             return `<section class="sales-recap">
                <h3>Summary Recap Penjualan</h3>
-               <div class="table-wrap"><table><thead><tr>${['Kode Item','Nama Item/Produk','Harga Jual','Qty Terjual','Total Value Terjual'].map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+               <div class="table-wrap"><table><thead><tr>${['Kode Item', 'Nama Item/Produk', 'Harga Jual', 'Qty Terjual', 'Total Value Terjual'].map(x => `<th>${x}</th>`).join('')}</tr></thead>
                <tbody>${rows || '<tr><td colspan="5" class="empty">Belum ada data penjualan untuk periode ini.</td></tr>'}
                <tr class="sales-recap-total"><td colspan="3">TOTAL</td><td class="num">${new Intl.NumberFormat('id-ID').format(data.totalQty)}</td><td class="num">${fmt(data.totalValue)}</td></tr></tbody></table></div>
                <div class="sales-recap-financial">
