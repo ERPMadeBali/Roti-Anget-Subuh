@@ -1231,7 +1231,7 @@
             reportProductionFG: {title: 'Laporan Produksi FG', columns: ['Tanggal Produksi', 'Kode Produk', 'Nama Produk', 'Qty Produksi', 'HPP Total'], rows: () => productionRecords.map(x => [x.productionDate || '-', x.productCode || '-', x.productName || '-', Number(x.qty) || 0, Number(x.hppTotal) || 0])},
             reportShipment: {title: 'Laporan Stock Finish Good dan Pengiriman', columns: ['Periode', 'Kode Produk', 'Nama Produk', 'Qty FG', 'Qty Dikirim', 'Sisa FG'], rows: () => finishGoodRecords.map(x => [x.period || '-', x.productCode || '-', x.productName || '-', Number(x.qtyFG) || 0, Number(x.qtyKirim) || 0, Number(x.stock ?? (Number(x.qtyFG || 0) - Number(x.qtyKirim || 0)))])},
             reportSales: {
-               title: 'Laporan Sales Penjualan', columns: ['Tgl', 'User', 'Kode Item', 'Nama Item', 'Qty', 'Harga Jual', 'Value Penjualan', 'Discount', 'Payment', 'Nett'], rows: () => [
+               title: 'Laporan Sales Penjualan', columns: ['Tgl', 'User', 'Kode Item', 'Nama Item', 'Qty', 'Harga Jual', 'Gross Payment', 'Discount', 'Payment', 'Nett Payment'], rows: () => [
                   ...salesRecords.flatMap(x => accountingMarketingProductRows(x)),
                   ...transactions.filter(x => ['PAID', 'PAID CASH', 'PAID QRIS'].includes(String(x.status || '').toUpperCase())).map(x => [transactionDateKey(x) || '-', 'Kasir', x.invoiceNo || x.id || '-', (Array.isArray(x.items) ? x.items.map(i => i.name || i.productName).join(', ') : 'Transaksi Kasir'), (Array.isArray(x.items) ? x.items.reduce((n, i) => n + (Number(i.qty) || 0), 0) : '-'), Number(x.total) || 0])
                ]
