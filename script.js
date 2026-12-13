@@ -1,6 +1,4 @@
-
-
-         import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeApp, deleteApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
          import {getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserSessionPersistence, inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
          import {getFirestore, collection, doc, setDoc, addDoc, getDocs, getDoc, updateDoc, runTransaction, query, where, orderBy, limit, serverTimestamp, deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -10,14 +8,14 @@
          // Ganti dengan URL gambar GitHub RAW milik toko. Kosongkan untuk memakai gambar bawaan.
          const LOGIN_HERO_IMAGE_URL = 'https://erpmadebali.github.io/Roti-Anget-Subuh/logo.jpeg';
 
-         const firebaseConfig= {
+         const firebaseConfig = {
             apiKey: "AIzaSyDhWWLBX2DqO3Z0JW5E0TlI-wCuqrq98Pg",
-               authDomain: "roti-anget-subuh.firebaseapp.com",
-               projectId: "roti-anget-subuh",
-               storageBucket: "roti-anget-subuh.firebasestorage.app",
-               messagingSenderId: "697822931254",
-               appId: "1:697822931254:web:365fbad4f1964b995a2b97",
-               measurementId: "G-QD1FTD2M91"
+            authDomain: "roti-anget-subuh.firebaseapp.com",
+            projectId: "roti-anget-subuh",
+            storageBucket: "roti-anget-subuh.firebasestorage.app",
+            messagingSenderId: "697822931254",
+            appId: "1:697822931254:web:365fbad4f1964b995a2b97",
+            measurementId: "G-QD1FTD2M91"
          };
          /* URL gambar QRIS statis resmi milik toko (opsional). Untuk QRIS dinamis, integrasikan API acquirer/payment gateway. */
          const QRIS_IMAGE_URL = "data:image/png;base64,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"; // QR tampilan yang dipilih pengguna; uji scan sebelum transaksi nyata.
@@ -1233,7 +1231,7 @@
             reportProductionFG: {title: 'Laporan Produksi FG', columns: ['Tanggal Produksi', 'Kode Produk', 'Nama Produk', 'Qty Produksi', 'HPP Total'], rows: () => productionRecords.map(x => [x.productionDate || '-', x.productCode || '-', x.productName || '-', Number(x.qty) || 0, Number(x.hppTotal) || 0])},
             reportShipment: {title: 'Laporan Stock Finish Good dan Pengiriman', columns: ['Periode', 'Kode Produk', 'Nama Produk', 'Qty FG', 'Qty Dikirim', 'Sisa FG'], rows: () => finishGoodRecords.map(x => [x.period || '-', x.productCode || '-', x.productName || '-', Number(x.qtyFG) || 0, Number(x.qtyKirim) || 0, Number(x.stock ?? (Number(x.qtyFG || 0) - Number(x.qtyKirim || 0)))])},
             reportSales: {
-               title: 'Laporan Sales Penjualan', columns: ['Tanggal', 'Sumber', 'Kode / Store', 'Nama Store / Produk', 'Qty', 'Nilai Penjualan'], rows: () => [
+               title: 'Laporan Sales Penjualan', columns: ['Tgl', 'User', 'Kode Item', 'Nama Item', 'Qty', 'Harga Jual', 'Value Penjualan', 'Discount', 'Payment', 'Nett'], rows: () => [
                   ...salesRecords.flatMap(x => accountingMarketingProductRows(x)),
                   ...transactions.filter(x => ['PAID', 'PAID CASH', 'PAID QRIS'].includes(String(x.status || '').toUpperCase())).map(x => [transactionDateKey(x) || '-', 'Kasir', x.invoiceNo || x.id || '-', (Array.isArray(x.items) ? x.items.map(i => i.name || i.productName).join(', ') : 'Transaksi Kasir'), (Array.isArray(x.items) ? x.items.reduce((n, i) => n + (Number(i.qty) || 0), 0) : '-'), Number(x.total) || 0])
                ]
@@ -1301,7 +1299,7 @@
             const variableCost = totalValue * 0.01;
             return {fgRows, materialRows, period, totalValue, variableCost, totalUsageValue: totalValue + variableCost};
          }
-         function accountingFormatCell(v, idx, reportId) {if (typeof v === 'number') {const moneyCols = {reportSales: [5], reportCosts: [3], reportCOGS: [4, 5, 6], reportProfitLoss: [2], reportStockRM: [4, 5, 9], reportProductionFG: [4]}; return (moneyCols[reportId] || []).includes(idx) ? rupiah(v) : new Intl.NumberFormat('id-ID').format(v);} return escapeHtml(String(v ?? '-'));}
+         function accountingFormatCell(v, idx, reportId) {if (typeof v === 'number') {const moneyCols = {reportSales: [5, 6, 7, 9], reportCosts: [3], reportCOGS: [4, 5, 6], reportProfitLoss: [2], reportStockRM: [4, 5, 9], reportProductionFG: [4]}; return (moneyCols[reportId] || []).includes(idx) ? rupiah(v) : new Intl.NumberFormat('id-ID').format(v);} return escapeHtml(String(v ?? '-'));}
          let accountingPrintPeriodOverride = null;
          function accountingSelectedPeriod(id) {
             if (id === 'reportProfitLoss' && accountingPrintPeriodOverride) return accountingPrintPeriodOverride;
@@ -1316,9 +1314,71 @@
             return {month, year, period: `${year}-${month}`};
          }
          function accountingValueInPeriod(value, period) {return String(value || '').trim().slice(0, 7) === period;}
+         function accountingSalesDetailRows(period) {
+            const result = [];
+            const formatDate = value => {
+               const raw = String(value || '').slice(0, 10);
+               const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+               return match ? `${Number(match[3])}/${Number(match[2])}/${match[1]}` : (raw || '-');
+            };
+            const allocate = (items, discount, getBasis, callback) => {
+               const valid = items.filter(item => (Number(item.qty) || 0) > 0);
+               const basisTotal = valid.reduce((sum, item) => sum + Math.max(0, Number(getBasis(item)) || 0), 0);
+               let allocated = 0;
+               valid.forEach((item, index) => {
+                  const share = index === valid.length - 1
+                     ? Math.max(0, discount - allocated)
+                     : (basisTotal > 0 ? Math.round(discount * Math.max(0, Number(getBasis(item)) || 0) / basisTotal) : 0);
+                  allocated += share;
+                  callback(item, share);
+               });
+            };
+            transactions.filter(t =>
+               ['PAID', 'PAID CASH', 'PAID QRIS'].includes(String(t.status || '').toUpperCase()) &&
+               accountingValueInPeriod(transactionDateKey(t), period)
+            ).forEach(t => {
+               const items = Array.isArray(t.items) ? t.items : [];
+               const discount = Math.max(0, Number(t.discount) || 0);
+               const method = String(t.method || (String(t.status || '').toUpperCase().includes('QRIS') ? 'QRIS' : 'CASH')).toUpperCase();
+               allocate(items, discount,
+                  item => Number(item.subtotal) || ((Number(item.price) || 0) * (Number(item.qty) || 0)),
+                  (item, itemDiscount) => {
+                     const qty = Number(item.qty) || 0;
+                     const master = products.find(p => p.id === (item.id || item.productId) || (item.code && String(p.code || '') === String(item.code)));
+                     const code = String(master?.code || item.code || '-');
+                     const name = String(master?.name || item.name || item.productName || '-');
+                     const price = Number(master?.price ?? item.price) || 0;
+                     const value = price * qty;
+                     result.push([formatDate(transactionDateKey(t)), String(t.cashierName || t.createdByName || t.createdByEmail || 'Kasir'), code, name, qty, price, value, itemDiscount, method, value - itemDiscount]);
+                  }
+               );
+            });
+            salesRecords.filter(record => accountingValueInPeriod(record.salesDate, period)).forEach(record => {
+               const items = Array.isArray(record.items) ? record.items : [];
+               const discount = Math.max(0, Number(record.discount) || 0);
+               const method = String(record.method || record.paymentMethod || 'CASH').toUpperCase();
+               allocate(items, discount,
+                  item => Number(item.value) || ((Number(item.price) || 0) * (Number(item.qty) || 0)),
+                  (item, itemDiscount) => {
+                     const qty = Number(item.qty) || 0;
+                     const master = products.find(p => p.id === item.productId || (item.productCode && String(p.code || '') === String(item.productCode)));
+                     const code = String(master?.code || item.productCode || '-');
+                     const name = String(master?.name || item.productName || item.name || '-');
+                     const price = Number(master?.price ?? item.price) || 0;
+                     const value = price * qty;
+                     result.push([formatDate(record.salesDate), String(record.storeName || record.storeCode || 'Marketing'), code, name, qty, price, value, itemDiscount, method, value - itemDiscount]);
+                  }
+               );
+            });
+            return result.sort((a, b) => {
+               const toKey = d => { const m = String(d).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : String(d); };
+               return toKey(a[0]).localeCompare(toKey(b[0])) || String(a[1]).localeCompare(String(b[1]), 'id');
+            });
+         }
          function accountingRowsFor(id) {
             const meta = accountingReportMeta[id]; if (!meta) return [];
             if (id === 'reportStockRM') return meta.rows();
+            if (id === 'reportSales') {const {period} = accountingSelectedPeriod(id); return accountingSalesDetailRows(period);}
             const {period} = accountingSelectedPeriod(id);
             if (id === 'reportProfitLoss') {
                const section = $(id), start = section?.querySelector('[data-report-start]')?.value || '', end = section?.querySelector('[data-report-end]')?.value || '';
@@ -1334,6 +1394,67 @@
          }
 
          let accountingSalesPage = 1;
+         function accountingSalesRecap(period) {
+            const totals = new Map();
+            let qrisGross = 0, cashGross = 0, totalDiscount = 0;
+            const addItems = (items, source, discount, method) => {
+               const cleanItems = Array.isArray(items) ? items : [];
+               let gross = 0;
+               cleanItems.forEach(item => {
+                  const qty = Math.max(0, Number(item.qty) || 0);
+                  if (!qty) return;
+                  const master = products.find(p =>
+                     p.id === (source === 'marketing' ? item.productId : (item.id || item.productId)) ||
+                     String(p.code || '') === String(source === 'marketing' ? (item.productCode || '') : (item.code || ''))
+                  );
+                  const code = String(master?.code || (source === 'marketing' ? item.productCode : item.code) || '-');
+                  const name = String(master?.name || (source === 'marketing' ? item.productName : (item.name || item.productName)) || '-');
+                  const price = Number(master?.price) || 0;
+                  const value = price * qty;
+                  gross += value;
+                  const key = master?.id || code;
+                  const row = totals.get(key) || {code, name, price, qty: 0, value: 0};
+                  row.qty += qty; row.value += value; row.price = price;
+                  totals.set(key, row);
+               });
+               const disc = Math.max(0, Number(discount) || 0);
+               totalDiscount += disc;
+               if (String(method || 'CASH').toUpperCase() === 'QRIS') qrisGross += gross;
+               else cashGross += gross;
+            };
+            transactions.filter(t =>
+               ['PAID', 'PAID CASH', 'PAID QRIS'].includes(String(t.status || '').toUpperCase()) &&
+               accountingValueInPeriod(transactionDateKey(t), period)
+            ).forEach(t => {
+               const method = String(t.method || (String(t.status || '').toUpperCase().includes('QRIS') ? 'QRIS' : 'CASH')).toUpperCase();
+               addItems(t.items, 'pos', t.discount, method);
+            });
+            salesRecords.filter(r => accountingValueInPeriod(r.salesDate, period)).forEach(r => {
+               addItems(r.items, 'marketing', r.discount, r.method || r.paymentMethod || 'CASH');
+            });
+            const rows = [...totals.values()].sort((a,b) => a.code.localeCompare(b.code, 'id'));
+            const totalValue = rows.reduce((n, r) => n + r.value, 0);
+            const totalQty = rows.reduce((n, r) => n + r.qty, 0);
+            return {rows, totalQty, totalValue, qrisGross, cashGross, totalDiscount, netSales: totalValue - totalDiscount};
+         }
+         function accountingSalesRecapMarkup(data) {
+            const fmt = n => rupiah(Number(n) || 0);
+            const rows = data.rows.map(r => `<tr><td>${escapeHtml(r.code)}</td><td>${escapeHtml(r.name)}</td><td>${fmt(r.price)}</td><td class="num">${new Intl.NumberFormat('id-ID').format(r.qty)}</td><td class="num">${fmt(r.value)}</td></tr>`).join('');
+            return `<section class="sales-recap">
+               <h3>Summary Recap Penjualan</h3>
+               <div class="table-wrap"><table><thead><tr>${['Kode Item','Nama Item/Produk','Harga Jual','Qty Terjual','Total Value Terjual'].map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+               <tbody>${rows || '<tr><td colspan="5" class="empty">Belum ada data penjualan untuk periode ini.</td></tr>'}
+               <tr class="sales-recap-total"><td colspan="3">TOTAL</td><td class="num">${new Intl.NumberFormat('id-ID').format(data.totalQty)}</td><td class="num">${fmt(data.totalValue)}</td></tr></tbody></table></div>
+               <div class="sales-recap-financial">
+                  <div><span>Penjualan QRIS</span><strong>${fmt(data.qrisGross)}</strong></div>
+                  <div><span>Penjualan CASH</span><strong>${fmt(data.cashGross)}</strong></div>
+                  <div><span>Total Gross Sales</span><strong>${fmt(data.totalValue)}</strong></div>
+                  <div><span>Discount</span><strong>( ${fmt(data.totalDiscount)} )</strong></div>
+                  <div class="net"><span>Total NETT Sales</span><strong>${fmt(data.netSales)}</strong></div>
+               </div>
+            </section>`;
+         }
+
          function renderAccountingReport(id) {
             const meta = accountingReportMeta[id], section = $(id); if (!meta || !section) return; const body = section.querySelector('[data-report-body]');
             if (id === 'reportCOGS') {
@@ -1345,7 +1466,7 @@
                return;
             }
             const rows = accountingRowsFor(id), moneyReports = ['reportSales', 'reportCosts', 'reportCOGS', 'reportProductionFG', 'reportProfitLoss']; let sum = 0;
-            if (id === 'reportSales') sum = rows.reduce((n, r) => n + (Number(r[5]) || 0), 0); else if (id === 'reportCosts') sum = rows.reduce((n, r) => n + (Number(r[3]) || 0), 0); else if (id === 'reportProductionFG') sum = rows.reduce((n, r) => n + (Number(r[4]) || 0), 0); else if (id === 'reportProfitLoss') sum = Number(rows.at(-1)?.[2]) || 0;
+            if (id === 'reportSales') sum = rows.reduce((n, r) => n + (Number(r[6]) || 0), 0); else if (id === 'reportCosts') sum = rows.reduce((n, r) => n + (Number(r[3]) || 0), 0); else if (id === 'reportProductionFG') sum = rows.reduce((n, r) => n + (Number(r[4]) || 0), 0); else if (id === 'reportProfitLoss') sum = Number(rows.at(-1)?.[2]) || 0;
             const salesPageSize = id === 'reportSales' ? Math.max(10, Number($('reportSalesPageSize')?.value) || 10) : rows.length || 10;
             const salesPageCount = id === 'reportSales' ? Math.max(1, Math.ceil(rows.length / salesPageSize)) : 1;
             if (id === 'reportSales') accountingSalesPage = Math.min(Math.max(1, accountingSalesPage), salesPageCount);
@@ -1355,7 +1476,8 @@
             const selectedPeriod = accountingSelectedPeriod(id).period;
             const summary = id === 'reportStockRM' ? `<div class="accounting-summary"><div><span>Jumlah Baris</span><strong>${rows.length}</strong></div><div><span>Jenis Laporan</span><strong>Posisi Stock Saat Ini</strong></div><div><span>Tanggal</span><strong>${new Date().toLocaleDateString('id-ID')}</strong></div><div><span>Total Stock Value</span><strong>${rupiah(stockValue)}</strong></div></div>` : moneyReports.includes(id) ? `<div class="accounting-summary"><div><span>Periode</span><strong>${selectedPeriod}</strong></div><div><span>${id === 'reportProfitLoss' ? 'Estimasi Laba/Rugi' : 'Total Nilai'}</span><strong>${rupiah(sum)}</strong></div><div><span>Jumlah Baris</span><strong>${rows.length}</strong></div></div>` : `<div class="accounting-summary"><div><span>Periode</span><strong>${selectedPeriod}</strong></div><div><span>Jumlah Baris</span><strong>${rows.length}</strong></div><div><span>Tanggal</span><strong>${new Date().toLocaleDateString('id-ID')}</strong></div></div>`;
             const salesPager = id === 'reportSales' ? `<div class="actions" style="justify-content:space-between;align-items:center;margin-top:12px"><span class="muted" style="font-size:12px">Menampilkan ${rows.length ? ((accountingSalesPage - 1) * salesPageSize + 1) : 0}–${Math.min(accountingSalesPage * salesPageSize, rows.length)} dari ${rows.length} data</span><div class="actions"><button type="button" class="btn btn-light" data-sales-report-prev ${accountingSalesPage <= 1 ? 'disabled' : ''}>Sebelumnya</button><span class="muted" style="align-self:center;font-size:12px">Halaman ${accountingSalesPage} / ${salesPageCount}</span><button type="button" class="btn btn-light" data-sales-report-next ${accountingSalesPage >= salesPageCount ? 'disabled' : ''}>Berikutnya</button></div></div>` : '';
-            body.innerHTML = summary + table + salesPager;
+            const salesRecap = id === 'reportSales' ? accountingSalesRecapMarkup(accountingSalesRecap(selectedPeriod)) : '';
+            body.innerHTML = summary + salesRecap + table + salesPager;
             if (id === 'reportSales') {
                body.querySelector('[data-sales-report-prev]')?.addEventListener('click', () => {accountingSalesPage = Math.max(1, accountingSalesPage - 1); renderAccountingReport('reportSales');});
                body.querySelector('[data-sales-report-next]')?.addEventListener('click', () => {accountingSalesPage = Math.min(salesPageCount, accountingSalesPage + 1); renderAccountingReport('reportSales');});
@@ -1391,6 +1513,14 @@
             const start = section.querySelector('[data-report-start]')?.value || '';
             const end = section.querySelector('[data-report-end]')?.value || '';
             const reportPeriod = ['reportProductionFG', 'reportShipment', 'reportSales', 'reportCosts'].includes(id) ? accountingSelectedPeriod(id).period : (id === 'reportProfitLoss' ? 'Semua Periode' : `${start || 'Semua'} s/d ${end || 'Semua'}`);
+            if (id === 'reportSales') {
+               const recap = accountingSalesRecap(reportPeriod);
+               const recapMarkup = accountingSalesRecapMarkup(recap);
+               const detailTable = `<h3>Rincian Penjualan</h3><table><thead><tr>${meta.columns.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(r => `<tr>${r.map((v, i) => `<td>${accountingFormatCell(v, i, id)}</td>`).join('')}</tr>`).join('') : `<tr><td colspan="${meta.columns.length}">Tidak ada data penjualan.</td></tr>`}</tbody></table>`;
+               const w = window.open('', '_blank'); if (!w) {alert('Izinkan pop-up browser untuk mencetak laporan.'); return;}
+               w.document.write(`<!doctype html><html><head><title>${escapeHtml(meta.title)}</title><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;padding:24px;color:#222}h1,h2,p{text-align:center}h3{margin:20px 0 10px}table{width:100%;border-collapse:collapse;margin:10px 0 18px}th,td{border:1px solid #aaa;padding:8px;text-align:left;font-size:10px}th{background:#eee}.sales-recap{margin:18px 0 24px}.sales-recap .num{text-align:right;white-space:nowrap}.sales-recap-total td{font-weight:bold;background:#eee}.sales-recap-financial{width:min(520px,100%);margin:15px 0 20px auto}.sales-recap-financial>div{display:flex;justify-content:space-between;gap:18px;padding:8px 5px;border-bottom:1px solid #ddd}.sales-recap-financial strong{text-align:right;white-space:nowrap}.sales-recap-financial .net{font-weight:bold;border-top:2px solid #222;border-bottom:2px solid #222;font-size:13px}</style></head><body><h1>ROTI ANGET SUBUH</h1><h2>${escapeHtml(meta.title)}</h2><p>Periode: ${reportPeriod}</p>${recapMarkup}${detailTable}<script>window.onload=()=>{window.focus();window.print();};<\/script></body></html>`);
+               w.document.close(); return;
+            }
             const table = `<table><thead><tr>${meta.columns.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td>${accountingFormatCell(v, i, id)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
             const stockSummary = id === 'reportStockRM' ? `<p><strong>Jumlah Baris:</strong> ${rows.length} &nbsp; | &nbsp; <strong>Tanggal:</strong> ${new Date().toLocaleDateString('id-ID')}</p>` : '';
             let reportTotal = '';
@@ -1469,7 +1599,8 @@
                 <p><span>Total Discount POS + Marketing</span><strong>( ${fmt(totalDiscount)} )</strong></p>
                 <p class="grand"><span>Total Value Diterima (POS + Marketing)</span><strong>${fmt(qrisTotal + cashTotal)}</strong></p>
              </div>`;
-            return `<h2>Laporan Sales Penjualan — Akumulasi per Produk</h2><p>Periode: ${period}</p><p>Akumulasi per produk dan sumber transaksi. User menunjukkan nama kasir untuk POS atau nama toko untuk Marketing.</p>${productTable}${totals}`;
+            const recapMarkup = accountingSalesRecapMarkup(accountingSalesRecap(period));
+            return `<h2>Laporan Sales Penjualan — Akumulasi per Produk</h2><p>Periode: ${period}</p>${recapMarkup}<h3>Rincian Penjualan per User / Store</h3><p>Rincian per produk dan sumber transaksi. User menunjukkan nama kasir untuk POS atau nama toko untuk Marketing.</p>${productTable}`;
          }
 
          function printAllAccountingReports() {
@@ -1508,7 +1639,7 @@
             }
             accountingPrintPeriodOverride = null;
             const w = window.open('', '_blank'); if (!w) {alert('Izinkan pop-up browser untuk mencetak laporan.'); return;}
-            w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Semua Laporan Accounting ${period}</title><style>body{font-family:Arial,sans-serif;padding:22px;color:#222}h1{text-align:center}h2{margin:30px 0 6px;border-top:2px solid #333;padding-top:18px}p{text-align:center;margin:5px 0 12px}h3{margin:16px 0 8px}table{width:100%;border-collapse:collapse;margin:8px 0 18px}th,td{border:1px solid #aaa;padding:6px;text-align:left;font-size:10px}th{background:#eee}.total{text-align:right;font-weight:bold}.accounting-print-total{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:520px;margin:10px 0 26px auto;padding:10px 12px;border-top:2px solid #333;font-weight:bold}.accounting-print-total strong{white-space:nowrap;text-align:right}.accounting-print-totals{width:min(560px,100%);margin:18px 0 28px auto}.accounting-print-totals>div{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:8px 10px;border-bottom:1px solid #ddd}.accounting-print-totals>div strong{text-align:right;white-space:nowrap}.accounting-print-totals .grand{font-weight:bold;border-top:2px solid #333;border-bottom:2px solid #333}.sales-accounting-totals{width:min(520px,100%);margin:22px 0 0 auto}.sales-accounting-totals p{display:flex;justify-content:space-between;gap:18px;text-align:left;border-bottom:1px solid #ddd;padding:8px 4px;margin:0}.sales-accounting-totals p strong{text-align:right;white-space:nowrap}.sales-accounting-totals .grand{font-weight:bold;border-top:2px solid #333;font-size:12px}@media print{h2{break-before:page}h2:first-of-type{break-before:auto}}</style></head><body><h1>ROTI ANGET SUBUH<br>SEMUA LAPORAN ACCOUNTING</h1><p>Periode: ${period}</p>${blocks.join('')}<script>window.onload=()=>{window.focus();window.print();};<\/script></body></html>`); w.document.close();
+            w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Semua Laporan Accounting ${period}</title><style>body{font-family:Arial,sans-serif;padding:22px;color:#222}h1{text-align:center}h2{margin:30px 0 6px;border-top:2px solid #333;padding-top:18px}p{text-align:center;margin:5px 0 12px}h3{margin:16px 0 8px}table{width:100%;border-collapse:collapse;margin:8px 0 18px}th,td{border:1px solid #aaa;padding:6px;text-align:left;font-size:10px}th{background:#eee}.total{text-align:right;font-weight:bold}.accounting-print-total{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:520px;margin:10px 0 26px auto;padding:10px 12px;border-top:2px solid #333;font-weight:bold}.accounting-print-total strong{white-space:nowrap;text-align:right}.accounting-print-totals{width:min(560px,100%);margin:18px 0 28px auto}.accounting-print-totals>div{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:8px 10px;border-bottom:1px solid #ddd}.accounting-print-totals>div strong{text-align:right;white-space:nowrap}.accounting-print-totals .grand{font-weight:bold;border-top:2px solid #333;border-bottom:2px solid #333}.sales-accounting-totals{width:min(520px,100%);margin:22px 0 0 auto}.sales-accounting-totals p{display:flex;justify-content:space-between;gap:18px;text-align:left;border-bottom:1px solid #ddd;padding:8px 4px;margin:0}.sales-accounting-totals p strong{text-align:right;white-space:nowrap}.sales-accounting-totals .grand{font-weight:bold;border-top:2px solid #333;font-size:12px}.sales-recap-financial{width:min(520px,100%);margin:15px 0 20px auto}.sales-recap-financial>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.sales-recap-financial>div span{flex:1;text-align:left}.sales-recap-financial>div strong{display:block;min-width:150px;text-align:right;white-space:nowrap}.sales-recap-financial .net{font-weight:bold;border-top:2px solid #222;border-bottom:2px solid #222;font-size:13px}@media print{h2{break-before:page}h2:first-of-type{break-before:auto}}</style></head><body><h1>ROTI ANGET SUBUH<br>SEMUA LAPORAN ACCOUNTING</h1><p>Periode: ${period}</p>${blocks.join('')}<script>window.onload=()=>{window.focus();window.print();};<\/script></body></html>`); w.document.close();
          }
          $('printAllAccountingReports')?.addEventListener('click', printAllAccountingReports);
 
@@ -1606,5 +1737,3 @@
             if (hubId) addModuleBackButton(target, hubId);
             $('sidebar').classList.remove('open');
          }));
-
-      
