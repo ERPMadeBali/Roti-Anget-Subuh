@@ -1,4 +1,4 @@
-:root {
+         :root {
             --bg: #f5f1e9;
             --paper: #fffdf9;
             --ink: #29251f;
@@ -669,17 +669,81 @@
          }
 
 
-         .sales-recap {margin:0 0 22px;padding:18px;background:#fffdf9;border:1px solid #e9e1d5;border-radius:13px}
-         .sales-recap h3 {font:20px 'Playfair Display';margin:0 0 14px}
-         .sales-recap table {min-width:650px}
-         .sales-recap th,.sales-recap td {padding:10px}
-         .sales-recap .num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-         .sales-recap-total td {font-weight:800;background:#f5efe5;border-top:2px solid #b58a4a}
-         .sales-recap-financial {width:min(520px,100%);margin:16px 0 0 auto}
-         .sales-recap-financial>div {display:flex;justify-content:space-between;gap:18px;padding:9px 5px;border-bottom:1px solid #eee7dc;font-size:12px}
-         .sales-recap-financial strong {text-align:right;white-space:nowrap}
-         .sales-recap-financial .net {font-size:14px;font-weight:800;border-top:2px solid #29251f;border-bottom:2px solid #29251f;color:#29251f}
-         @media(max-width:680px){.sales-recap{padding:13px}.sales-recap h3{font-size:18px}.sales-recap-financial>div{font-size:11px}}
+         .sales-recap {
+            margin: 0 0 22px;
+            padding: 18px;
+            background: #fffdf9;
+            border: 1px solid #e9e1d5;
+            border-radius: 13px
+         }
+
+         .sales-recap h3 {
+            font: 20px 'Playfair Display';
+            margin: 0 0 14px
+         }
+
+         .sales-recap table {
+            min-width: 650px
+         }
+
+         .sales-recap th,
+         .sales-recap td {
+            padding: 10px
+         }
+
+         .sales-recap .num {
+            text-align: right;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums
+         }
+
+         .sales-recap-total td {
+            font-weight: 800;
+            background: #f5efe5;
+            border-top: 2px solid #b58a4a
+         }
+
+         .sales-recap-financial {
+            width: min(520px, 100%);
+            margin: 16px 0 0 auto
+         }
+
+         .sales-recap-financial>div {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 9px 5px;
+            border-bottom: 1px solid #eee7dc;
+            font-size: 12px
+         }
+
+         .sales-recap-financial strong {
+            text-align: right;
+            white-space: nowrap
+         }
+
+         .sales-recap-financial .net {
+            font-size: 14px;
+            font-weight: 800;
+            border-top: 2px solid #29251f;
+            border-bottom: 2px solid #29251f;
+            color: #29251f
+         }
+
+         @media(max-width:680px) {
+            .sales-recap {
+               padding: 13px
+            }
+
+            .sales-recap h3 {
+               font-size: 18px
+            }
+
+            .sales-recap-financial>div {
+               font-size: 11px
+            }
+         }
+
          .sales-filter-bar {
             display: flex;
             align-items: flex-end;
@@ -2983,27 +3047,3 @@
                font-size: 14px
             }
          }
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-body{font:12px Arial,sans-serif;color:#222;padding:28px}h1{font-size:20px;margin:0 0 5px}p{color:#555;margin:4px 0 18px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:9px;text-align:left}th{background:#f1ece3}.num{text-align:right}.total{font-weight:bold;text-align:right;margin-top:14px}@media print{body{padding:0}@page{size:A4 portrait;margin:15mm}}
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-${styles}
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-body{font-family:Arial,sans-serif;padding:24px;color:#222}h1,h2,p{text-align:center}h3{margin-top:26px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #aaa;padding:7px;text-align:left;font-size:10px}th{background:#eee}.totals{max-width:420px;margin:24px 0 0 auto}.totals p{display:flex;justify-content:space-between;text-align:left;border-bottom:1px solid #ddd;padding:7px;margin:0}.totals .grand{font-weight:bold;border-top:2px solid #333;font-size:14px}
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-body{font-family:Arial,sans-serif;padding:24px;color:#222}h1,h2,p{text-align:center}h3{margin:20px 0 10px}table{width:100%;border-collapse:collapse;margin:10px 0 18px}th,td{border:1px solid #aaa;padding:8px;text-align:left;font-size:10px}th{background:#eee}.sales-recap{margin:18px 0 24px}.sales-recap .num{text-align:right;white-space:nowrap}.sales-recap-total td{font-weight:bold;background:#eee}.sales-recap-financial{width:min(520px,100%);margin:15px 0 20px auto}.sales-recap-financial>div{display:flex;justify-content:space-between;gap:18px;padding:8px 5px;border-bottom:1px solid #ddd}.sales-recap-financial strong{text-align:right;white-space:nowrap}.sales-recap-financial .net{font-weight:bold;border-top:2px solid #222;border-bottom:2px solid #222;font-size:13px}
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-body{font-family:Arial,sans-serif;padding:24px;color:#222}h1,h2,p{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{border:1px solid #aaa;padding:8px;text-align:left;font-size:11px}th{background:#eee}.accounting-print-total{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:520px;margin:10px 0 26px auto;padding:10px 12px;border-top:2px solid #333;font-weight:bold}.accounting-print-total strong{white-space:nowrap;text-align:right}@media print{button{display:none}}
-
-/* ===== CSS dari file aplikasi asli ===== */
-
-body{font-family:Arial,sans-serif;padding:22px;color:#222}h1{text-align:center}h2{margin:30px 0 6px;border-top:2px solid #333;padding-top:18px}p{text-align:center;margin:5px 0 12px}h3{margin:16px 0 8px}table{width:100%;border-collapse:collapse;margin:8px 0 18px}th,td{border:1px solid #aaa;padding:6px;text-align:left;font-size:10px}th{background:#eee}.total{text-align:right;font-weight:bold}.accounting-print-total{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:520px;margin:10px 0 26px auto;padding:10px 12px;border-top:2px solid #333;font-weight:bold}.accounting-print-total strong{white-space:nowrap;text-align:right}.accounting-print-totals{width:min(560px,100%);margin:18px 0 28px auto}.accounting-print-totals>div{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:8px 10px;border-bottom:1px solid #ddd}.accounting-print-totals>div strong{text-align:right;white-space:nowrap}.accounting-print-totals .grand{font-weight:bold;border-top:2px solid #333;border-bottom:2px solid #333}.sales-accounting-totals{width:min(520px,100%);margin:22px 0 0 auto}.sales-accounting-totals p{display:flex;justify-content:space-between;gap:18px;text-align:left;border-bottom:1px solid #ddd;padding:8px 4px;margin:0}.sales-accounting-totals p strong{text-align:right;white-space:nowrap}.sales-accounting-totals .grand{font-weight:bold;border-top:2px solid #333;font-size:12px}.sales-recap-financial{width:min(520px,100%);margin:15px 0 20px auto}.sales-recap-financial>div{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:8px 5px;border-bottom:1px solid #ddd;text-align:left}.sales-recap-financial>div span{flex:1;text-align:left}.sales-recap-financial>div strong{display:block;min-width:150px;text-align:right;white-space:nowrap}.sales-recap-financial .net{font-weight:bold;border-top:2px solid #222;border-bottom:2px solid #222;font-size:13px}@media print{h2{break-before:page}h2:first-of-type{break-before:auto}}
