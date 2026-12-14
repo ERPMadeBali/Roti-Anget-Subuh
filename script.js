@@ -965,19 +965,72 @@
             return transactions.filter(t => {const day = transactionDateKey(t); return !!day && (!from || day >= from) && (!to || day <= to);})
                .slice().sort((a, b) => transactionDateKey(b).localeCompare(transactionDateKey(a)));
          }
+         // Summary per item khusus Report Transaksi Penjualan Kasir, mengikuti format Accounting
+         // tetapi sumber data dan filter tanggal hanya dari koleksi transactions.
+         function reportTransactionProductRecap(list) {
+            const totals = new Map();
+            let qrisGross = 0, cashGross = 0, totalDiscount = 0;
+            const paid = ['PAID', 'PAID CASH', 'PAID QRIS'];
+            (Array.isArray(list) ? list : []).filter(t => paid.includes(String(t.status || '').toUpperCase()) &&
+               String(t.status || '').toUpperCase() !== 'CANCELLED' && !t.cancelledAt && !t.cancellation
+            ).forEach(t => {
+               let transactionGross = 0;
+               (Array.isArray(t.items) ? t.items : []).forEach(item => {
+                  const qty = Math.max(0, Number(item.qty) || 0);
+                  if (!qty) return;
+                  const master = products.find(p => p.id === (item.id || item.productId) ||
+                     String(p.code || '') === String(item.code || item.productCode || ''));
+                  const code = String(master?.code || item.code || item.productCode || '-');
+                  const name = String(master?.name || item.name || item.productName || '-');
+                  const price = Number(item.price ?? item.unitPrice ?? master?.price) || 0;
+                  const value = price * qty;
+                  transactionGross += value;
+                  const key = master?.id || item.id || item.productId || code;
+                  const row = totals.get(key) || {code, name, price, qty: 0, value: 0};
+                  row.qty += qty; row.value += value; row.price = price;
+                  totals.set(key, row);
+               });
+               totalDiscount += Math.max(0, Number(t.discount) || 0);
+               const method = String(t.method || (String(t.status || '').toUpperCase().includes('QRIS') ? 'QRIS' : 'CASH')).toUpperCase();
+               if (method.includes('QRIS')) qrisGross += transactionGross; else cashGross += transactionGross;
+            });
+            const rows = [...totals.values()].sort((a, b) => a.code.localeCompare(b.code, 'id'));
+            const totalQty = rows.reduce((n, r) => n + r.qty, 0);
+            const totalValue = rows.reduce((n, r) => n + r.value, 0);
+            return {rows, totalQty, totalValue, qrisGross, cashGross, totalDiscount, netSales: totalValue - totalDiscount};
+         }
+         function reportTransactionProductRecapMarkup(data) {
+            const fmt = n => rupiah(Number(n) || 0);
+            const rows = data.rows.map(r => `<tr><td>${escapeHtml(r.code)}</td><td>${escapeHtml(r.name)}</td><td>${fmt(r.price)}</td><td class="num">${new Intl.NumberFormat('id-ID').format(r.qty)}</td><td class="num">${fmt(r.value)}</td></tr>`).join('');
+            return `<section class="sales-recap">
+               <h3>Summary Recap Penjualan per Item</h3>
+               <div class="table-wrap"><table><thead><tr>${['Kode Item', 'Nama Item/Produk', 'Harga Jual', 'Qty Terjual', 'Total Value Terjual'].map(x => `<th>${x}</th>`).join('')}</tr></thead>
+               <tbody>${rows || '<tr><td colspan="5" class="empty">Belum ada data penjualan lunas untuk periode tanggal ini.</td></tr>'}
+               <tr class="sales-recap-total"><td colspan="3">TOTAL</td><td class="num">${new Intl.NumberFormat('id-ID').format(data.totalQty)}</td><td class="num">${fmt(data.totalValue)}</td></tr></tbody></table></div>
+               <div class="sales-recap-financial">
+                  <div><span>Penjualan QRIS</span><strong>${fmt(data.qrisGross)}</strong></div>
+                  <div><span>Penjualan CASH</span><strong>${fmt(data.cashGross)}</strong></div>
+                  <div><span>Total Gross Sales</span><strong>${fmt(data.totalValue)}</strong></div>
+                  <div><span>Discount</span><strong>( ${fmt(data.totalDiscount)} )</strong></div>
+                  <div class="net"><span>Total NETT Sales</span><strong>${fmt(data.netSales)}</strong></div>
+               </div>
+            </section>`;
+         }
          function renderReportTransactions() {
             const from = $('reportTransactionStart').value, to = $('reportTransactionEnd').value;
             if (from && to && from > to) {alert('Start Date tidak boleh melewati End Date.'); return;}
             reportTransactionRows = getReportTransactionRows();
             const paid = ['PAID', 'PAID CASH', 'PAID QRIS'];
-            const totalSales = reportTransactionRows.filter(t => paid.includes(String(t.status || '').toUpperCase())).reduce((n, t) => n + (Number(t.total) || 0), 0);
+            const totalSales = reportTransactionRows.filter(t => paid.includes(String(t.status || '').toUpperCase()) && !t.cancelledAt && !t.cancellation).reduce((n, t) => n + (Number(t.total) || 0), 0);
+            $('reportTransactionProductRecap').innerHTML = reportTransactionProductRecapMarkup(reportTransactionProductRecap(reportTransactionRows));
             $('reportTransactionPeriod').textContent = `${from || 'Tidak dibatasi'} s/d ${to || 'Tidak dibatasi'}`;
             $('reportTransactionCount').textContent = reportTransactionRows.length.toLocaleString('id-ID');
             $('reportTransactionRevenue').textContent = rupiah(totalSales);
             $('reportTransactionTable').innerHTML = reportTransactionRows.length ? reportTransactionRows.map(t => {
                const items = Array.isArray(t.items) ? t.items : [];
                const names = items.map(x => escapeHtml(x.name || x.productName || 'Produk')).join('<br>') || '-';
-               const qty = items.reduce((n, x) => n + (Number(x.qty) || 0), 0);
+               // Tampilkan qty per baris item, bukan jumlah gabungan seluruh item transaksi.
+               const qty = items.map(x => new Intl.NumberFormat('id-ID').format(Number(x.qty) || 0)).join('<br>') || '-';
                const invoice = t.invoice || String(t.id || '').slice(-8).toUpperCase() || '-';
                const status = String(t.status || '—');
                const tag = status.toUpperCase() === 'CANCELLED' ? '<span class="tag" style="background:#fde8e7;color:#9b2c25">DIBATALKAN</span>' : `<span class="tag">${escapeHtml(status)}</span>`;
@@ -992,6 +1045,7 @@
             const from = $('reportTransactionStart').value, to = $('reportTransactionEnd').value;
             if (from && to && from > to) {alert('Start Date tidak boleh melewati End Date.'); return;}
             const list = getReportTransactionRows(), paid = ['PAID', 'PAID CASH', 'PAID QRIS'];
+            const productRecapMarkup = reportTransactionProductRecapMarkup(reportTransactionProductRecap(list));
             const isCancelledReportTransaction = t => String(t.status || '').toUpperCase() === 'CANCELLED' || !!t.cancelledAt || !!t.cancellation;
             const paidRows = list.filter(t => !isCancelledReportTransaction(t) && paid.includes(String(t.status || '').toUpperCase()));
             const cancelledRows = list.filter(isCancelledReportTransaction);
@@ -1000,11 +1054,11 @@
             const totalQris = paidRows.filter(t => String(t.method || '').toUpperCase().includes('QRIS') || String(t.status || '').toUpperCase() === 'PAID QRIS').reduce((n, t) => n + (Number(t.total) || 0), 0);
             const totalCash = paidRows.filter(t => String(t.method || '').toUpperCase().includes('CASH') || String(t.status || '').toUpperCase() === 'PAID CASH').reduce((n, t) => n + (Number(t.total) || 0), 0);
             const rows = list.map(t => {
-               const items = Array.isArray(t.items) ? t.items : [], names = items.map(x => escapeHtml(x.name || x.productName || 'Produk')).join('<br>') || '-', qty = items.reduce((n, x) => n + (Number(x.qty) || 0), 0);
-               return `<tr><td>${escapeHtml(formatDate(t.createdAt || t.date))}</td><td>${escapeHtml(t.invoice || String(t.id || '').slice(-8).toUpperCase())}</td><td>${names}</td><td>${qty}</td><td>${escapeHtml(t.method || '-')}</td><td>${escapeHtml(t.status || '-')}</td><td>${rupiah(t.total)}</td><td>${escapeHtml(transactionPromoLabel(t))}</td><td>${escapeHtml(reportTransactionNote(t))}</td><td>${escapeHtml(getTransactionUserLabel(t))}</td></tr>`;
+               const items = Array.isArray(t.items) ? t.items : [], names = items.map(x => escapeHtml(x.name || x.productName || 'Produk')).join('<br>') || '-', qty = items.map(x => new Intl.NumberFormat('id-ID').format(Number(x.qty) || 0)).join('<br>') || '-';
+               return `<tr><td>${escapeHtml(formatDate(t.createdAt || t.date))}</td><td>${escapeHtml(t.invoice || String(t.id || '').slice(-8).toUpperCase())}</td><td>${names}</td><td style="text-align:center;vertical-align:top;line-height:1.6">${qty}</td><td>${escapeHtml(t.method || '-')}</td><td>${escapeHtml(t.status || '-')}</td><td>${rupiah(t.total)}</td><td>${escapeHtml(transactionPromoLabel(t))}</td><td>${escapeHtml(reportTransactionNote(t))}</td><td>${escapeHtml(getTransactionUserLabel(t))}</td></tr>`;
             }).join('');
             const period = `${from || 'Tidak dibatasi'} s/d ${to || 'Tidak dibatasi'}`;
-            const body = `<h1>ROTI ANGET SUBUH</h1><h2>REPORT TRANSAKSI PENJUALAN</h2><p class="center">Periode: ${escapeHtml(period)}</p><p>Jumlah transaksi: <b>${list.length}</b> | Total penjualan: <b>${rupiah(totalSales)}</b></p><table><thead><tr><th>Tanggal</th><th>No. Transaksi</th><th>Item</th><th>Qty</th><th>Metode</th><th>Status</th><th>Total</th><th>Promo</th><th>Keterangan</th><th>User</th></tr></thead><tbody>${rows || '<tr><td colspan="10" style="text-align:center">Tidak ada transaksi Kasir pada periode ini.</td></tr>'}</tbody></table><div class="totals" style="text-align:left;max-width:460px;margin:14px 0 0 auto;line-height:1.9"><div><b>Total penjualan lunas:</b> <span style="float:right">${rupiah(totalSales)}</span></div><div><b>Total nilai transaksi dibatalkan (pembalik):</b> <span style="float:right">${rupiah(totalCancelled)}</span></div><div>Pembayaran QRIS <span style="float:right">${rupiah(totalQris)}</span></div><div>Pembayaran CASH <span style="float:right">${rupiah(totalCash)}</span></div></div>`;
+            const body = `<h1>ROTI ANGET SUBUH</h1><h2>REPORT TRANSAKSI PENJUALAN</h2><p class="center">Periode: ${escapeHtml(period)}</p><p>Jumlah transaksi: <b>${list.length}</b> | Total penjualan: <b>${rupiah(totalSales)}</b></p>${productRecapMarkup}<table><thead><tr><th>Tanggal</th><th>No. Transaksi</th><th>Item</th><th>Qty</th><th>Metode</th><th>Status</th><th>Total</th><th>Promo</th><th>Keterangan</th><th>User</th></tr></thead><tbody>${rows || '<tr><td colspan="10" style="text-align:center">Tidak ada transaksi Kasir pada periode ini.</td></tr>'}</tbody></table><div class="totals" style="text-align:left;max-width:460px;margin:14px 0 0 auto;line-height:1.9"><div><b>Total penjualan lunas:</b> <span style="float:right">${rupiah(totalSales)}</span></div><div><b>Total nilai transaksi dibatalkan (pembalik):</b> <span style="float:right">${rupiah(totalCancelled)}</span></div><div>Pembayaran QRIS <span style="float:right">${rupiah(totalQris)}</span></div><div>Pembayaran CASH <span style="float:right">${rupiah(totalCash)}</span></div></div>`;
             printDocument('Report Transaksi Penjualan', body);
          };
          (function initReportTransactionDates() {const d = new Date(), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; $('reportTransactionStart').value = k; $('reportTransactionEnd').value = k;})();
